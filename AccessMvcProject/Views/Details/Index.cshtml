@@ -1,0 +1,22 @@
+﻿@model AccessMvcProject.Dtos.ProductDetailsDto?
+
+<div class="box">
+    <h2>Details</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="error">@ViewBag.Error</div>
+
+        <a href="/Orders">Назад до Orders</a>
+    }
+    else if (Model != null)
+    {
+        <h3>@Model.Name</h3>
+
+        <p><strong>Опис:</strong> @Model.Description</p>
+        <p><strong>Ціна:</strong> @Model.Price грн</p>
+        <p><strong>Кількість:</strong> @Model.Quantity</p>
+
+        <a href="/Orders">Шукати інший товар</a>
+    }
+</div>

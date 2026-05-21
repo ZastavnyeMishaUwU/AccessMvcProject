@@ -1,0 +1,29 @@
+﻿@model AccessMvcProject.Dtos.ProductSearchDto
+
+<div class="box">
+    <h2>Orders</h2>
+
+    <p>Введіть назву товару, щоб отримати деталі.</p>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="error">@ViewBag.Error</div>
+    }
+
+    <form method="post" action="/Orders/Search">
+        <label>Назва товару</label>
+        <input asp-for="ProductName" placeholder="Наприклад: Laptop" />
+        <span asp-validation-for="ProductName" class="field-error"></span>
+
+        <button type="submit">Пошук</button>
+    </form>
+
+    <hr />
+
+    <p>Доступні товари для тесту:</p>
+    <ul>
+        <li>Laptop</li>
+        <li>Phone</li>
+        <li>Headphones</li>
+    </ul>
+</div>

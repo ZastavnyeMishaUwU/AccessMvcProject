@@ -1,0 +1,27 @@
+﻿@model AccessMvcProject.Dtos.LoginDto
+
+<div class="box">
+    <h2>Login</h2>
+
+    @if (ViewBag.Error != null)
+    {
+        <div class="error">@ViewBag.Error</div>
+    }
+
+    <form method="post">
+        <label>Email</label>
+        <input asp-for="Email" />
+        <span asp-validation-for="Email" class="field-error"></span>
+
+        <label>Password</label>
+        <input asp-for="Password" type="password" />
+        <span asp-validation-for="Password" class="field-error"></span>
+
+        <button type="submit">Login</button>
+    </form>
+
+    <p>
+        Немає акаунта?
+        <a href="/Account/Register">Зареєструватися</a>
+    </p>
+</div>
